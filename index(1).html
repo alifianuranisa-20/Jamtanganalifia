@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jam Digital Pink & Putih Aesthetic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&family=Montserrat:wght@200;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #fff5f7;
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .watch-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            background: #ffffff;
+            border-radius: 60px;
+            box-shadow: 20px 20px 60px #e6dde0, -20px -20px 60px #ffffff;
+            border: 8px solid #ffd1dc;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.5s ease;
+        }
+
+        .watch-container:hover {
+            transform: scale(1.02);
+            box-shadow: 25px 25px 70px #dfd4d7, -25px -25px 70px #ffffff;
+        }
+
+        .strap {
+            position: absolute;
+            width: 140px;
+            height: 120px;
+            background: #ffd1dc;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: -1;
+            border-radius: 20px;
+        }
+
+        .strap-top { top: -80px; }
+        .strap-bottom { bottom: -80px; }
+
+        .time {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #ff85a2;
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+
+        .date {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            color: #ffb7c5;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+
+        .seconds-bar {
+            width: 150px;
+            height: 4px;
+            background: #f3f3f3;
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .seconds-progress {
+            height: 100%;
+            background: #ff85a2;
+            width: 0%;
+            transition: width 1s linear;
+        }
+
+        .heart-icon {
+            color: #ff85a2;
+            margin-top: 15px;
+            animation: beat 1s infinite alternate;
+        }
+
+        @keyframes beat {
+            to { transform: scale(1.2); }
+        }
+
+        .glass-glare {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 100px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.4);
+            transform: rotate(-45deg);
+            border-radius: 50px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="relative">
+        <!-- Tali Jam -->
+        <div class="strap strap-top"></div>
+        <div class="strap strap-bottom"></div>
+
+        <!-- Bodi Jam -->
+        <div class="watch-container">
+            <div class="glass-glare"></div>
+            
+            <div id="time" class="time">00:00</div>
+            <div id="date" class="date">Senin, 01 Jan</div>
+            
+            <div class="seconds-bar">
+                <div id="progress" class="seconds-progress"></div>
+            </div>
+
+            <div class="heart-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            
+            // Format Waktu
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = now.getSeconds();
+            
+            document.getElementById('time').textContent = `${hours}:${minutes}`;
+            
+            // Format Tanggal
+            const options = { weekday: 'long', day: 'numeric', month: 'short' };
+            const dateStr = now.toLocaleDateString('id-ID', options);
+            document.getElementById('date').textContent = dateStr;
+            
+            // Progress Bar Detik
+            const progress = (seconds / 60) * 100;
+            document.getElementById('progress').style.width = `${progress}%`;
+        }
+
+        // Jalankan setiap detik
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>
